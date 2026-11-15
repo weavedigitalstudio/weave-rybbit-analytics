@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2026-02-19
+
+### Added
+- OpenLiteSpeed (OLS) reverse proxy support alongside existing Nginx support.
+- Companion `ols-proxy-config.md` documentation with GridPane rewrites.conf method and standard OLS WebAdmin method.
+- Additional Rybbit proxy guide link in the About tab.
+
+### Changed
+- UI text updated to be server-agnostic — references both Nginx and OpenLiteSpeed where applicable.
+- README, CLAUDE.md, and release workflow updated for OLS support.
+
 ## [1.0.0] - 2026-02-17
 
 ### Added

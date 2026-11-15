@@ -84,13 +84,13 @@ export default function AboutTab() {
 				<CardBody>
 					<p>
 						{ __(
-							'Proxy mode serves the Rybbit tracking script from your own domain via an Nginx reverse proxy. This prevents ad blockers from blocking analytics requests, as the browser only communicates with your domain.',
+							'Proxy mode serves the Rybbit tracking script from your own domain via a web server reverse proxy. This prevents ad blockers from blocking analytics requests, as the browser only communicates with your domain. Works with Nginx and GridPane OpenLiteSpeed servers.',
 							'weave-rybbit-analytics'
 						) }
 					</p>
 					<p>
 						{ __(
-							'To use proxy mode, you need to configure Nginx on your server to forward requests from the proxy path (e.g. /analytics/) to app.rybbit.io/api/. See the companion Nginx configuration documentation in the plugin repository.',
+							'To use proxy mode, you need to configure your web server to forward requests from the proxy path (e.g. /analytics/) to app.rybbit.io/api/. See the companion Nginx or GridPane OLS configuration documentation in the plugin repository.',
 							'weave-rybbit-analytics'
 						) }
 					</p>
@@ -117,6 +117,14 @@ export default function AboutTab() {
 							<ExternalLink href="https://rybbit.com/docs/proxy-guide/nginx">
 								{ __(
 									'Rybbit Nginx Proxy Guide',
+									'weave-rybbit-analytics'
+								) }
+							</ExternalLink>
+						</li>
+						<li>
+							<ExternalLink href="https://rybbit.com/docs/proxy-guide">
+								{ __(
+									'Rybbit Proxy Guide (all servers)',
 									'weave-rybbit-analytics'
 								) }
 							</ExternalLink>

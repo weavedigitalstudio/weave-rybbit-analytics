@@ -48,6 +48,7 @@ jobs:
             --exclude='CHANGELOG.md' \
             --exclude='CLAUDE.md' \
             --exclude='nginx-proxy-config.md' \
+            --exclude='ols-proxy-config.md' \
             --exclude='weave-rybbit-analytics-plan.md' \
             --exclude='.DS_Store' \
             --exclude='.nova' \

@@ -1,11 +1,11 @@
 # Weave Rybbit Analytics
 
-Lightweight [Rybbit Analytics](https://rybbit.com) tracking for WordPress with Nginx proxy support and Gravity Forms event tracking. Built for **Weave Digital Studio** and **HumanKind** client sites.
+Lightweight [Rybbit Analytics](https://rybbit.com) tracking for WordPress with Nginx / OpenLiteSpeed reverse proxy support and Gravity Forms event tracking. Built for **Weave Digital Studio** and **HumanKind** client sites.
 
 ## Features
 
 - Single `<script>` tag output — no bloat, no jQuery dependency
-- Nginx reverse proxy mode to bypass ad blockers
+- Nginx / OpenLiteSpeed reverse proxy mode to bypass ad blockers
 - Gravity Forms event tracking (AJAX and non-AJAX submissions)
 - Admin and logged-in user exclusions
 - Configurable script loading strategy (async/defer)
@@ -35,7 +35,7 @@ Navigate to **Settings -> Rybbit Analytics** in the WordPress admin.
 | Site ID | — | Numeric ID from your Rybbit dashboard (required) |
 | Instance URL | `https://app.rybbit.io` | Your Rybbit instance URL |
 | Proxy Mode | Off | Serve tracking script from your own domain |
-| Proxy Path | `/ry` | Local path for proxy mode (must match Nginx config) |
+| Proxy Path | `/ry` | Local path for proxy mode (must match web server config) |
 
 ### Tracking Options
 
@@ -57,9 +57,11 @@ Navigate to **Settings -> Rybbit Analytics** in the WordPress admin.
 
 ## Proxy Mode
 
-Proxy mode changes the tracking script `src` from `https://app.rybbit.io/api/script.js` to a local path like `/ry/script.js`. Combined with an Nginx reverse proxy, this makes all analytics requests appear to come from your own domain, bypassing ad blockers.
+Proxy mode changes the tracking script `src` from `https://app.rybbit.io/api/script.js` to a local path like `/ry/script.js`. Combined with a web server reverse proxy (Nginx or OpenLiteSpeed), this makes all analytics requests appear to come from your own domain, bypassing ad blockers.
 
-See `nginx-proxy-config.md` in the repository for the companion Nginx configuration.
+See the companion configuration documentation in the repository:
+- `nginx-proxy-config.md` — Nginx configuration
+- `ols-proxy-config.md` — OpenLiteSpeed configuration (GridPane + standard OLS)
 
 ## Development
 

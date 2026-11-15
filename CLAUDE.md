@@ -3,7 +3,7 @@
 ## What This Is
 
 A lightweight WordPress plugin that adds Rybbit Analytics tracking to client
-sites with Nginx proxy support and Gravity Forms event tracking. Built for
+sites with Nginx / OpenLiteSpeed proxy support and Gravity Forms event tracking. Built for
 Weave Digital Studio / HumanKind Funeral Websites.
 
 This is an internal plugin — NOT on wordpress.org. Updates are delivered via
@@ -56,6 +56,7 @@ weave-rybbit-analytics/
 ├── CLAUDE.md
 ├── LICENSE
 ├── nginx-proxy-config.md           Companion Nginx proxy documentation
+├── ols-proxy-config.md             Companion OpenLiteSpeed proxy documentation
 ├── package.json
 ├── README.md
 ├── uninstall.php
@@ -123,5 +124,5 @@ npm run lint     # Lint JS
 ## Development & Hosting
 
 **GitHub org:** `weavedigitalstudio`
-**Production:** NGINX via GridPane on Binary Lane VPS (NZ). Redis object caching.
+**Production:** NGINX / OpenLiteSpeed via GridPane on Binary Lane VPS (NZ). Redis object caching.
 **Updates:** GitHub updater hooks into WordPress native update system.

@@ -61,7 +61,7 @@ export default function TrackingTab( {
 						__nextHasNoMarginBottom
 						label={ __( 'Enable Proxy Mode', 'weave-rybbit-analytics' ) }
 						help={ __(
-							'Serve the tracking script from your own domain via an Nginx reverse proxy. Helps bypass ad blockers.',
+							'Serve the tracking script from your own domain via a web server reverse proxy (Nginx, OpenLiteSpeed, etc.). Helps bypass ad blockers.',
 							'weave-rybbit-analytics'
 						) }
 						checked={ !! settings.proxy_enabled }
@@ -76,7 +76,7 @@ export default function TrackingTab( {
 							__nextHasNoMarginBottom
 							label={ __( 'Proxy Path', 'weave-rybbit-analytics' ) }
 							help={ __(
-								'The local URL path that proxies to Rybbit. Must match your Nginx configuration.',
+								'The local URL path that proxies to Rybbit. Must match your web server proxy configuration.',
 								'weave-rybbit-analytics'
 							) }
 							value={ settings.proxy_path || '' }
