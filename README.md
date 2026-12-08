@@ -63,7 +63,7 @@ Navigate to **Settings -> Rybbit Analytics** in the WordPress admin.
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| Private dashboard link | — | From Rybbit: Site settings > Dashboard Embed (the "Try it out" link or the iframe code). Saving it adds Analytics under Dashboard. Blank hides it |
+| Private dashboard link | — | From Rybbit: Site settings > Dashboard Embed (the "Try it out" link or the iframe code). Saving it adds Dashboard > Analytics. Blank hides it |
 | Opens on | Last 30 days | Date range the Analytics page opens on |
 
 Anyone with the private link can view that site's read-only dashboard, so it

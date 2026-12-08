@@ -46,7 +46,7 @@ export default function DashboardTab( {
 						__nextHasNoMarginBottom
 						label={ __( 'Private dashboard link', 'weave-rybbit-analytics' ) }
 						help={ __(
-							'In Rybbit: Site settings > Dashboard Embed, turn on the private link and paste the "Try it out" link or the iframe code here. Once saved, an Analytics item appears under Dashboard for Administrators, Editors and Website Owners. Leave blank to hide it. Anyone with this link can view the read-only dashboard, so do not share it elsewhere.',
+							'In Rybbit: Site settings > Dashboard Embed, turn on the private link and paste the "Try it out" link or the iframe code here. Once saved, Dashboard > Analytics appears for Administrators, Editors and Website Owners. Leave blank to hide it. Anyone with this link can view the read-only dashboard, so do not share it elsewhere.',
 							'weave-rybbit-analytics'
 						) }
 						value={ settings.dashboard_url || '' }

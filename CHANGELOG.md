@@ -7,14 +7,14 @@ All notable changes to this project will be documented in this file.
 ### Added
 - Analytics page in wp-admin. Paste the site's Rybbit private dashboard link
   (Rybbit: Site settings > Dashboard Embed) on the new Dashboard tab and an
-  "Analytics" item appears directly under Dashboard, framing that site's
-  read-only Rybbit dashboard. Administrators, Editors and Website Owners see
+  "Analytics" item appears at Dashboard > Analytics, where the Plausible
+  plugin put its stats, framing that site's read-only Rybbit dashboard. Administrators, Editors and Website Owners see
   it (`edit_pages`, filter `weave_rybbit_analytics_dashboard_capability`); the
   plugin settings stay admin-only. No API key is stored on the site. Only
   https links on app.rybbit.io (or the configured instance) with a
   /{site}/{key}/ path are accepted. It opens on the last 30 days by default.
-- On sites running the Weave Dashboard, the Analytics item adds itself to the
-  Website Owner menu right after Dashboard.
+- On sites running the Weave Dashboard, Website Owners see it too: the owner
+  menu keeps Dashboard's submenu.
 - Phone and email click events. Rybbit's outbound link tracking compares
   hostnames, so tel: and mailto: links were never recorded. Clicks now send a
   `phone_click` (with `number`) or `email_click` (with `email`) custom event.

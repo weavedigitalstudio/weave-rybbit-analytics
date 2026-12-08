@@ -7,11 +7,11 @@
  * link. No API key is stored on the site: the private link only shows that
  * one site's dashboard, read-only.
  *
- * The page is a top-level "Analytics" item directly under Dashboard, shown
+ * The page is Dashboard > Analytics, where the Plausible plugin put its
+ * stats, so clients moving off Plausible find it in the same place. It shows
  * only once a link is saved. Admins, Editors and Website Owners see it
- * (edit_pages); the plugin's settings stay admin-only. On sites running the
- * Weave Dashboard, whose owner menu is an allowlist, the item adds itself to
- * that list after Dashboard.
+ * (edit_pages); the plugin's settings stay admin-only. The Weave Dashboard's
+ * owner menu keeps Dashboard's submenu, so owners see it with no extra hook.
  *
  * @package WeaveRybbitAnalytics
  */
@@ -80,39 +80,31 @@ function embed_url(): string {
 }
 
 /**
- * Register the top-level Analytics menu item, under Dashboard.
+ * Admin URL of the page.
+ */
+function page_url(): string {
+	return admin_url( 'index.php?page=' . SLUG );
+}
+
+/**
+ * Register Dashboard > Analytics, straight after Home.
  */
 function add_page(): void {
 	if ( ! enabled() ) {
 		return;
 	}
 
-	add_menu_page(
+	add_submenu_page(
+		'index.php',
 		__( 'Analytics', 'weave-rybbit-analytics' ),
 		__( 'Analytics', 'weave-rybbit-analytics' ),
 		capability(),
 		SLUG,
 		__NAMESPACE__ . '\render',
-		'dashicons-chart-area',
-		3
+		1
 	);
 }
 add_action( 'admin_menu', __NAMESPACE__ . '\add_page' );
-
-/**
- * Keep the item in the Weave Dashboard owner menu, right after Dashboard.
- *
- * @param array $items Owner menu items keyed by id.
- * @return array
- */
-function owner_menu( $items ) {
-	if ( ! is_array( $items ) || ! enabled() || ! function_exists( 'WeaveDashboard\OwnerMenu\insert_after' ) ) {
-		return $items;
-	}
-
-	return \WeaveDashboard\OwnerMenu\insert_after( $items, 'dashboard', 'rybbit_analytics', [ 'slug' => SLUG ] );
-}
-add_filter( 'weave_dashboard_owner_menu', __NAMESPACE__ . '\owner_menu' );
 
 /**
  * Render the page.
@@ -140,7 +132,7 @@ function render(): void {
  * @param string $hook Current screen hook.
  */
 function enqueue( string $hook ): void {
-	if ( 'toplevel_page_' . SLUG !== $hook ) {
+	if ( 'dashboard_page_' . SLUG !== $hook ) {
 		return;
 	}
 

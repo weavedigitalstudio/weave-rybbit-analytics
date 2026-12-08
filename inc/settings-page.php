@@ -114,7 +114,7 @@ function enqueue_settings_assets( string $hook ): void {
 		'weaveRybbitAnalytics',
 		[
 			'version'          => WEAVE_RYBBIT_ANALYTICS_VERSION,
-			'dashboardPageUrl' => admin_url( 'admin.php?page=weave-rybbit-dashboard' ),
+			'dashboardPageUrl' => \WeaveRybbitAnalytics\DashboardPage\page_url(),
 			'defaults'         => get_defaults(),
 			'iconUrl'          => \WeaveRybbitAnalytics\GitHubUpdater\Weave_Rybbit_Analytics_Updater::ICON_SMALL,
 		]
