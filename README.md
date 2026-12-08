@@ -7,6 +7,9 @@ Lightweight [Rybbit Analytics](https://rybbit.com) tracking for WordPress with N
 - Single `<script>` tag output — no bloat, no jQuery dependency
 - Nginx reverse proxy mode to bypass ad blockers
 - Gravity Forms event tracking (AJAX and non-AJAX submissions)
+- Phone and email link click events (`phone_click`, `email_click`)
+- Analytics page in wp-admin framing the site's Rybbit private dashboard, for Admins, Editors and Website Owners
+- Script tag hardened against LiteSpeed Cache, WP Rocket, Perfmatters and Rocket Loader
 - Admin and logged-in user exclusions
 - Configurable script loading strategy (async/defer)
 - React settings page using `@wordpress/components`
@@ -44,6 +47,7 @@ Navigate to **Settings -> Rybbit Analytics** in the WordPress admin.
 | Disable for Admins | On | Skip tracking for administrators |
 | Disable for Logged-in Users | Off | Skip tracking for all logged-in users |
 | Script Loading | `defer` | Loading strategy: `async`, `defer`, or `async defer` |
+| Track phone and email clicks | On | Sends `phone_click` / `email_click` events for tel: and mailto: links |
 
 ### Gravity Forms
 
@@ -54,6 +58,17 @@ Navigate to **Settings -> Rybbit Analytics** in the WordPress admin.
 | Include Form Title | On | Send form title as event property |
 | Include Form ID | On | Send form ID as event property |
 | Tracked Forms | — | Comma-separated form IDs (blank = all) |
+
+### Dashboard
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| Private dashboard link | — | From Rybbit: Site settings > Dashboard Embed (the "Try it out" link or the iframe code). Saving it adds Analytics under Dashboard. Blank hides it |
+| Opens on | Last 30 days | Date range the Analytics page opens on |
+
+Anyone with the private link can view that site's read-only dashboard, so it
+lives only in this setting. Who sees the page: `edit_pages` by default, change
+with the `weave_rybbit_analytics_dashboard_capability` filter.
 
 ## Proxy Mode
 

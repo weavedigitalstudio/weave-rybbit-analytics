@@ -40,6 +40,13 @@ function get_defaults(): array {
 		'gf_include_title'     => true,
 		'gf_include_id'        => true,
 		'gf_tracked_forms'     => '',
+
+		// Contact link clicks.
+		'track_contact_clicks' => true,
+
+		// Analytics dashboard page.
+		'dashboard_url'        => '',
+		'dashboard_range'      => 'last-30-days',
 	];
 }
 
@@ -106,8 +113,10 @@ function enqueue_settings_assets( string $hook ): void {
 		'weave-rybbit-settings',
 		'weaveRybbitAnalytics',
 		[
-			'version' => WEAVE_RYBBIT_ANALYTICS_VERSION,
-			'iconUrl' => \WeaveRybbitAnalytics\GitHubUpdater\Weave_Rybbit_Analytics_Updater::ICON_SMALL,
+			'version'          => WEAVE_RYBBIT_ANALYTICS_VERSION,
+			'dashboardPageUrl' => admin_url( 'admin.php?page=weave-rybbit-dashboard' ),
+			'defaults'         => get_defaults(),
+			'iconUrl'          => \WeaveRybbitAnalytics\GitHubUpdater\Weave_Rybbit_Analytics_Updater::ICON_SMALL,
 		]
 	);
 }
@@ -144,6 +153,9 @@ function register_plugin_settings(): void {
 						'gf_include_title'      => [ 'type' => 'boolean' ],
 						'gf_include_id'         => [ 'type' => 'boolean' ],
 						'gf_tracked_forms'      => [ 'type' => 'string' ],
+						'track_contact_clicks'  => [ 'type' => 'boolean' ],
+						'dashboard_url'         => [ 'type' => 'string' ],
+						'dashboard_range'       => [ 'type' => 'string' ],
 					],
 				],
 			],
@@ -180,6 +192,68 @@ function sanitize_settings( $input ): array {
 	$sanitised['gf_enable']             = ! empty( $input['gf_enable'] );
 	$sanitised['gf_include_title']      = isset( $input['gf_include_title'] ) ? (bool) $input['gf_include_title'] : $defaults['gf_include_title'];
 	$sanitised['gf_include_id']         = isset( $input['gf_include_id'] ) ? (bool) $input['gf_include_id'] : $defaults['gf_include_id'];
+	$sanitised['track_contact_clicks']  = isset( $input['track_contact_clicks'] ) ? (bool) $input['track_contact_clicks'] : $defaults['track_contact_clicks'];
+
+	// Analytics dashboard page.
+	$sanitised['dashboard_url']   = isset( $input['dashboard_url'] )
+		? sanitize_dashboard_url( (string) $input['dashboard_url'], (string) $sanitised['instance_url'] )
+		: $defaults['dashboard_url'];
+	$sanitised['dashboard_range'] = isset( $input['dashboard_range'] ) && in_array( $input['dashboard_range'], dashboard_ranges(), true )
+		? $input['dashboard_range']
+		: $defaults['dashboard_range'];
 
 	return $sanitised;
+}
+
+/**
+ * Date ranges the analytics page can open on.
+ *
+ * These are Rybbit's own `wellKnown` dashboard ranges.
+ *
+ * @return string[] Range keys.
+ */
+function dashboard_ranges(): array {
+	return [ 'today', 'last-7-days', 'last-30-days', 'this-month', 'last-month', 'this-year' ];
+}
+
+/**
+ * Keep only a Rybbit private dashboard link, reduced to its base.
+ *
+ * Accepts the "Try it out" link or the embed iframe src from Rybbit's Site
+ * settings > Dashboard Embed. The host must be the Rybbit instance, and the
+ * path must be /{numeric site}/{private key}/... . Anything else is dropped,
+ * so the analytics page can never frame another site. The query string is
+ * discarded: the page adds its own embed parameters.
+ *
+ * @param string $url          Raw link.
+ * @param string $instance_url Rybbit instance URL from the same save.
+ * @return string Base link such as https://app.rybbit.io/19000/c7eb68e54f3e/main, or ''.
+ */
+function sanitize_dashboard_url( string $url, string $instance_url ): string {
+	$url = trim( $url );
+
+	// Pasted the whole iframe snippet: pull the src out.
+	if ( preg_match( '/src=["\']([^"\']+)["\']/i', $url, $m ) ) {
+		$url = $m[1];
+	}
+
+	$parts    = wp_parse_url( $url );
+	$instance = wp_parse_url( $instance_url ? $instance_url : 'https://app.rybbit.io' );
+
+	if ( empty( $parts['host'] ) || empty( $parts['path'] ) || 'https' !== ( $parts['scheme'] ?? '' ) ) {
+		return '';
+	}
+
+	$allowed_hosts = array_unique( [ 'app.rybbit.io', strtolower( (string) ( $instance['host'] ?? '' ) ) ] );
+	if ( ! in_array( strtolower( $parts['host'] ), $allowed_hosts, true ) ) {
+		return '';
+	}
+
+	// /{site}/{private key}/{page}: all three parts, and a key of 8+ characters,
+	// so the logged-in dashboard URL (/19000/main) cannot pass as a private link.
+	if ( ! preg_match( '#^/(\d+)/([A-Za-z0-9_-]{8,})/([a-z-]+)/?$#', $parts['path'], $m ) ) {
+		return '';
+	}
+
+	return sprintf( 'https://%s/%s/%s/%s', strtolower( $parts['host'] ), $m[1], $m[2], $m[3] );
 }
