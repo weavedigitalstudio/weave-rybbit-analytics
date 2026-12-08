@@ -59,6 +59,26 @@ export default function OptionsTab( {
 			</PanelBody>
 
 			<PanelBody
+				title={ __( 'Contact Clicks', 'weave-rybbit-analytics' ) }
+				initialOpen
+			>
+				<PanelRow>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Track phone and email clicks', 'weave-rybbit-analytics' ) }
+						help={ __(
+							'Sends a phone_click or email_click event when a visitor taps a tel: or mailto: link. Rybbit does not count these as outbound links.',
+							'weave-rybbit-analytics'
+						) }
+						checked={ !! settings.track_contact_clicks }
+						onChange={ ( value ) =>
+							updateSetting( 'track_contact_clicks', value )
+						}
+					/>
+				</PanelRow>
+			</PanelBody>
+
+			<PanelBody
 				title={ __( 'Script Loading', 'weave-rybbit-analytics' ) }
 				initialOpen
 			>

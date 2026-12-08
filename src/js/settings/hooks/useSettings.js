@@ -18,7 +18,12 @@ export function useSettings() {
 	// Load settings on mount.
 	useEffect( () => {
 		apiFetch( { path: '/wp/v2/settings' } ).then( ( response ) => {
-			setSettings( response[ OPTION_KEY ] || {} );
+			// Options saved by an older version lack newer keys; fill them
+			// from the PHP defaults so toggles show what is really in effect.
+			setSettings( {
+				...( window.weaveRybbitAnalytics?.defaults || {} ),
+				...( response[ OPTION_KEY ] || {} ),
+			} );
 		} );
 	}, [] );
 
@@ -38,11 +43,23 @@ export function useSettings() {
 				data: { [ OPTION_KEY ]: newSettings },
 			} );
 
-			setSettings( response[ OPTION_KEY ] );
-			setNotice( {
-				status: 'success',
-				message: 'Settings saved successfully.',
-			} );
+			const saved = response[ OPTION_KEY ];
+			setSettings( saved );
+
+			// The server drops any dashboard link that is not a Rybbit
+			// private link, so a pasted link that comes back empty was refused.
+			if ( newSettings.dashboard_url && ! saved.dashboard_url ) {
+				setNotice( {
+					status: 'warning',
+					message:
+						'Settings saved, but the dashboard link was not a Rybbit private link (Site settings > Dashboard Embed), so it was cleared.',
+				} );
+			} else {
+				setNotice( {
+					status: 'success',
+					message: 'Settings saved successfully.',
+				} );
+			}
 		} catch ( error ) {
 			setNotice( {
 				status: 'error',

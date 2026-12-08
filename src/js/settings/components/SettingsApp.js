@@ -1,8 +1,8 @@
 /**
  * Main settings app with tabbed navigation.
  *
- * Uses @wordpress/components TabPanel for four tabs:
- * Tracking / Options / Gravity Forms / About.
+ * Uses @wordpress/components TabPanel for five tabs:
+ * Tracking / Options / Gravity Forms / Dashboard / About.
  */
 import { TabPanel, Notice, Spinner } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
@@ -10,6 +10,7 @@ import { useSettings } from '../hooks/useSettings';
 import TrackingTab from './TrackingTab';
 import OptionsTab from './OptionsTab';
 import GravityFormsTab from './GravityFormsTab';
+import DashboardTab from './DashboardTab';
 import AboutTab from './AboutTab';
 
 export default function SettingsApp() {
@@ -38,6 +39,10 @@ export default function SettingsApp() {
 		{
 			name: 'gravity-forms',
 			title: __( 'Gravity Forms', 'weave-rybbit-analytics' ),
+		},
+		{
+			name: 'dashboard',
+			title: __( 'Dashboard', 'weave-rybbit-analytics' ),
 		},
 		{
 			name: 'about',
@@ -83,6 +88,15 @@ export default function SettingsApp() {
 						case 'gravity-forms':
 							return (
 								<GravityFormsTab
+									settings={ settings }
+									setSettings={ setSettings }
+									saveSettings={ saveSettings }
+									isSaving={ isSaving }
+								/>
+							);
+						case 'dashboard':
+							return (
+								<DashboardTab
 									settings={ settings }
 									setSettings={ setSettings }
 									saveSettings={ saveSettings }

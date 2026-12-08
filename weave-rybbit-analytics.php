@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Weave Rybbit Analytics
  * Plugin URI:        https://github.com/weavedigitalstudio/weave-rybbit-analytics
- * Description:       Lightweight Rybbit Analytics tracking for WordPress with proxy support and Gravity Forms event tracking.
- * Version:           1.0.2
+ * Description:       Lightweight Rybbit Analytics tracking for WordPress with proxy support, Gravity Forms and contact click events, and an Analytics page in wp-admin.
+ * Version:           1.1.0
  * Requires at least: 6.2
  * Requires PHP:      8.1
  * Author:            Weave Digital Studio
@@ -24,7 +24,7 @@ namespace WeaveRybbitAnalytics;
 defined( 'ABSPATH' ) || exit;
 
 // Plugin constants.
-define( 'WEAVE_RYBBIT_ANALYTICS_VERSION', '1.0.2' );
+define( 'WEAVE_RYBBIT_ANALYTICS_VERSION', '1.1.0' );
 define( 'WEAVE_RYBBIT_ANALYTICS_FILE', __FILE__ );
 define( 'WEAVE_RYBBIT_ANALYTICS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WEAVE_RYBBIT_ANALYTICS_URL', plugin_dir_url( __FILE__ ) );
@@ -33,6 +33,8 @@ define( 'WEAVE_RYBBIT_ANALYTICS_URL', plugin_dir_url( __FILE__ ) );
 require_once WEAVE_RYBBIT_ANALYTICS_DIR . 'inc/settings-page.php';
 require_once WEAVE_RYBBIT_ANALYTICS_DIR . 'inc/tracking-script.php';
 require_once WEAVE_RYBBIT_ANALYTICS_DIR . 'inc/github-updater.php';
+require_once WEAVE_RYBBIT_ANALYTICS_DIR . 'inc/contact-clicks.php';
+require_once WEAVE_RYBBIT_ANALYTICS_DIR . 'inc/dashboard-page.php';
 
 // Gravity Forms integration — loaded only when enabled.
 $weave_rybbit_settings = SettingsPage\get_settings();
